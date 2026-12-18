@@ -1,0 +1,4 @@
+# everything needed to run the standalone projects as well as the Streamlit app
+-r requirements.txt
+matplotlib>=3.8
+statsmodels>=0.14

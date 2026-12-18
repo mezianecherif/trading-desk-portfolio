@@ -1,0 +1,53 @@
+#Affiche les statistiques descriptives de chaques variable.
+summary Y
+summary X1
+summary X2
+summary X3
+summary X4
+
+#Affiche les différents nuages de points entre la variable Y et les variables explicatives.
+
+gnuplot Y X1 --fit=linear
+gnuplot Y X2--fit=linear
+gnuplot Y X3 --fit=linear
+gnuplot Y X4 --fit=linear
+
+#Affiche les coefficients de corrélation et le t* de Student pour réaliser le test de significativité des coefficients de corrélation.
+
+corr Y X1
+corr Y X2
+corr Y X3
+corr Y X4
+
+#Affiche le tableau de résultat de l'estimation du modèle 1 :X2 et X4 variables explicatives.
+
+
+ols Y const X2 X4
+
+#Pour le test de Chow, on doit séparer l'échantillon en 2 sous-échantillons.
+
+smpl X4 < 500 --replace #Pour obtenir un sous-échantillon avec les équipes valant moins de 500 millions.
+ols Y const X2 X4 #Pour obtenir la régression sur l'échantillon restreint X4 <500, on extrait la SCR et n, la taille de l'échantillon  
+
+#On réinitialise notre échantillon. 
+
+smpl full
+
+#Puis on réalise la même opération pour l'autre sous-échantillon X4 > 500.
+
+smpl X4 >= 500 --replace
+ols Y const X2  X4
+
+#On réinitialise notre échantillon. 
+
+smpl full
+
+
+#Pour le test d'ajout de variables, on doit afficher le résultat de la régression du modèle contraint à 2 variables explicatives et les résultats du modèle non contraint à 4 variables explicatives. 
+ols Y const X2 X4
+ols Y const X1 X2 X3 X4
+
+
+
+
+

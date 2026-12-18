@@ -1,0 +1,128 @@
+#Sélection du modèle optimal
+#Sélection des modèles 
+#Cela nous permet de générer les 15 modèles pour procéder à l'intérprétation par la suite.
+ols Y const X1 
+ols Y const X2
+ols Y const X3 
+ols Y const X4 
+
+ols Y const X1 X2 
+ols Y const X1 X3
+ols Y const X1 X4
+ols Y const X2 X3
+ols Y const X3 X4
+ols Y const X2 X4
+
+ols Y const X1 X2 X3
+ols Y const X1 X2 X4
+ols Y const X2 X3 X4
+ols Y const X1 X4 X4
+
+ols Y const X1 X2 X3 X4
+
+
+
+
+#Test de détection de l'autocorrélation des erreurs
+#On génère les résidus et les résidus retardés 
+genr resid = $uhat
+genr resid1=resid(-1)
+#On affiche le graphique de dispersion ensuite via le menu "Afficher"
+
+#Pour le test de Durbin Watson 
+#On calcule les différentes valeurs nécessaires pour obtenir la statistiques du test
+genr diffresid=resid-resid1
+genr diff2=diffresid*diffresid
+genr resid2=resid*resid
+genr num=sum(diff2)
+genr den=sum(resid2)
+
+
+ols resid const X1  X4 resid1 #Pour obtenir l'équation auxilliaire pour le test de Breush Godfrey
+
+
+#Test de détection de l'hétéroscédasticité des erreurs
+
+#Graphique des résidus au carré
+genr e = uhat
+genr e2 = e^2
+
+#Test de Goldfeld-Quandt 
+
+#On trie les données par ordre décroissant ( cela ne marchait pas avec la commande du cours nous avons donc utilisé le menu "Données" puis "Trier les données"
+
+#Puis on réduit notre échantillon 
+smpl 1 13
+
+#Puis on estime notre modèle sur le premier sous-échantillon 
+
+ols Y const X1 X4 
+
+#Puis on ré-utilise l'intégralité de notre échantillon 
+
+smpl 1 36
+
+#Puis on réduit notre échantillon sur le deuxième sous-échantillon 
+
+smpl 23 36
+
+#Puis on estime notre modèle sur le second échantillon
+
+ols Y const X1 X4
+
+#Test de White 
+
+genr e=$uhat #on génère les résidus
+genr e2 = e*e #on génère les résidus au carré
+genr X1sq = X1*X1 #on génère la variable X1²
+genr X4sq = X4*X4 #on génère la variable X4²
+
+
+ols e2 const X1 X1sq X4 X4sq #on estime notre modèle
+
+
+
+#Corrections 
+#Correction de l'autocorrélation 
+
+ols Y const X1 X4 #Estimation du modèle initial
+
+genr e =$uhat #on génère les résidus
+genr e1=e(-1) #on génère les résidus retardés 
+
+ols e const e1 #on estime le modèle des résidus
+
+genr DY = Y - 0.16*Y(-1) 
+genr DX1 = X1 - 0.16*X1(-1) 
+genr DX4 = X4 - 0.16*X4(-1) #on génère les quasi-différences
+
+ols DY const DX1 DX4 #on estime notre modèle avec les quasi-différences
+
+
+#Correction de l'hétéroscédasticité 
+
+genr e=$uhat #on génère les résidus
+genr e2 = e*e #on génère les résidus au carré
+genr X1sq = X1*X1 #on génère la variable X1²
+genr X4sq = X4*X4 #on génère la variable X4²
+
+
+ols e2 const X1 X1sq X4 X4sq #on estime notre modèle
+
+genr YT = Y/X4 #on génère nos variables transformées en fonction de X4
+genr CT = 1/X4
+genr X1T = X1/X4
+genr X4T = X4/X4
+
+ols YT CT X1T X4T #on estime notre modèle final.
+
+
+
+
+
+
+
+
+
+
+
