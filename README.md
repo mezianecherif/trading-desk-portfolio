@@ -3,12 +3,12 @@
 ESCP **Master in Finance** · ex-intern on the **EGB desk at Aurel BGC** · co-founder of the Commodities division at Insider (student investment society) ·
 former **Pôle France Espoir** fencer. Looking for a **6-month Markets / Trading / Commodities internship from January 2027**.
 
-[LinkedIn](https://www.linkedin.com/in/mezianecherif)
+**▶ [Live desk tools (Streamlit)](https://trading-desk-portfolio-jig5dnftrg2psoct2nutyt.streamlit.app/)** · [LinkedIn](https://www.linkedin.com/in/mezianecherif)
 
 Every project is self-contained (code, simulated or public data, chart, README written for a desk). Results on
 simulated data are illustrative. Each README says what would change on real market data.
 
-## Desk tools (Streamlit)
+## Desk tools (Streamlit), [open the live app](https://trading-desk-portfolio-jig5dnftrg2psoct2nutyt.streamlit.app/)
 | Tool | What a trader gets |
 |---|---|
 | [FICC DV01 hedger](desk_tools/ficc_dv01_hedger.py) | Bond portfolio → DV01 / duration / convexity → number of Schatz/Bobl/Bund/Buxl futures to sell, with a shock P&L table |
