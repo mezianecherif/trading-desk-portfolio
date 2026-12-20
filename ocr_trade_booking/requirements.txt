@@ -1,0 +1,5 @@
+pillow>=10.1
+pytesseract>=0.3.10
+pandas>=2.1
+streamlit>=1.40
+# + the Tesseract binary: brew install tesseract | apt install tesseract-ocr (optional, fallback otherwise)

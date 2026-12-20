@@ -12,6 +12,12 @@ def home() -> None:
         "- **EGB DV01 Hedger**: duration, convexity, DV01 and Bund/Bobl/Schatz hedge under shocks\n"
         "- **Commodity Spread Monitor**: forward curves, calendar spreads, contango/backwardation, roll P&L\n"
         "- **Structured Payoff Pricer**: Autocall, Phoenix and BRC fair value and Greeks by Monte Carlo\n\n"
+        "**Advanced projects**\n\n"
+        "- **OCR Trade Booking**: ticket screenshot or chat line to blotter row, with fat-finger checks\n"
+        "- **Yield Curve**: Nelson-Siegel / Svensson, PCA (level, slope, curvature), Diebold-Li forecast, "
+        "2s10s and 2s5s10s relative value with carry & roll-down\n"
+        "- **Power & Gas Spreads**: clean spark / dark spreads, fuel switch, Winter-Summer backtest\n"
+        "- **Vol Surface & Delta-Hedging**: SVI surface, greeks, Monte Carlo hedging P&L (theta vs gamma)\n\n"
         "Pick a tool in the menu. All data are simulated or user inputs: no market-data licence needed.\n\n"
         "Méziane Cherif · ESCP Master in Finance · "
         "[LinkedIn](https://www.linkedin.com/in/mezianecherif)"
@@ -24,6 +30,16 @@ pg = st.navigation({
         st.Page("desk_tools/ficc_dv01_hedger.py", title="EGB DV01 Hedger", icon="📉"),
         st.Page("desk_tools/commo_spread_monitor.py", title="Commodity Spread Monitor", icon="🛢️"),
         st.Page("desk_tools/structured_payoff_pricer.py", title="Structured Payoff Pricer", icon="🧮"),
+    ],
+    "Advanced projects": [
+        st.Page("ocr_trade_booking/page.py", title="OCR Trade Booking", icon="🧾",
+                url_path="ocr_trade_booking"),
+        st.Page("yield_curve_forecasting/page.py", title="Yield Curve & RV", icon="📈",
+                url_path="yield_curve"),
+        st.Page("commodities_spread_engine/page.py", title="Power & Gas Spreads", icon="⚡",
+                url_path="power_gas_spreads"),
+        st.Page("vol_surface_hedging/page.py", title="Vol Surface & Delta-Hedging", icon="🌋",
+                url_path="vol_surface_hedging"),
     ],
 })
 pg.run()

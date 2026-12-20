@@ -7,6 +7,7 @@
 *.p12
 secrets.toml
 .streamlit/secrets.toml
+.auth/
 credentials*.json
 *token*.json
 *.sqlite
