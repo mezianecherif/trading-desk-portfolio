@@ -1,6 +1,6 @@
 # Trading desk portfolio – Méziane Cherif
 
-ESCP **Master in Finance** · ex-intern on the **EGB desk at Aurel BGC** · co-founder of the Commodities division at Insider (student investment society) ·
+ESCP **Master in Finance** · ex-intern on the **EGB desk at Aurel BGC** · Associate & co-founder of the Commodities programme at **Insider Coaching** ·
 former **Pôle France Espoir** fencer. Looking for a **Markets / Trading / Commodities internship: 6-month off-cycle from January 2027, or Summer 2027**.
 
 **▶ [Live desk tools (Streamlit)](https://trading-desk-portfolio-jig5dnftrg2psoct2nutyt.streamlit.app/)** · [LinkedIn](https://www.linkedin.com/in/mezianecherif)
