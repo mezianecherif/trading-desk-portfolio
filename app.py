@@ -17,8 +17,11 @@ def home() -> None:
         "- **Yield Curve**: Nelson-Siegel / Svensson, PCA (level, slope, curvature), Diebold-Li forecast, "
         "2s10s and 2s5s10s relative value with carry & roll-down\n"
         "- **Power & Gas Spreads**: clean spark / dark spreads, fuel switch, Winter-Summer backtest\n"
-        "- **Vol Surface & Delta-Hedging**: SVI surface, greeks, Monte Carlo hedging P&L (theta vs gamma)\n\n"
-        "Pick a tool in the menu. All data are simulated or user inputs: no market-data licence needed.\n\n"
+        "- **Vol Surface & Delta-Hedging**: SVI surface, greeks, Monte Carlo hedging P&L (theta vs gamma)\n"
+        "- **EUR Inflation Breakevens**: linker vs inflation-swap breakevens, HICPxT seasonality (real Eurostat "
+        "data), ZC and YoY swaps, CPI surprise P&L\n\n"
+        "Pick a tool in the menu. All data are simulated or user inputs (except the real HICP history "
+        "used by the inflation page): no market-data licence needed.\n\n"
         "Méziane Cherif · ESCP Master in Finance · "
         "[LinkedIn](https://www.linkedin.com/in/mezianecherif)"
     )
@@ -40,6 +43,8 @@ pg = st.navigation({
                 url_path="power_gas_spreads"),
         st.Page("vol_surface_hedging/page.py", title="Vol Surface & Delta-Hedging", icon="🌋",
                 url_path="vol_surface_hedging"),
+        st.Page("ficc-rates/inflation/page.py", title="EUR Inflation Breakevens", icon="🌡️",
+                url_path="inflation"),
     ],
 })
 pg.run()
