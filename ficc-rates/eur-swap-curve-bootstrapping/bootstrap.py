@@ -14,7 +14,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.interpolate import CubicSpline
@@ -95,6 +94,8 @@ def reprice_errors(ois: dict, p6: dict) -> pd.DataFrame:
 
 
 def main() -> None:
+    import matplotlib.pyplot as plt   # imported here so the curve functions work without matplotlib
+
     OUT.mkdir(exist_ok=True)
     ois = bootstrap_ois()
     p6 = bootstrap_projection(ois)
