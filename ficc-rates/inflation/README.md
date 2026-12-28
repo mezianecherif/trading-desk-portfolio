@@ -73,13 +73,4 @@ CPI surprise P&L linear.
 - `prc_hicp_midx` stops at 2025-12 (last update February 2026). Eurostat seems to have moved HICP to a new
   dataset after the COICOP 2018 classification change: check the successor dataset and its codes.
 
-## Questions for an inflation trader
-1. **Which nominal curve for the linker breakeven?** I divide by €STR OIS zero rates, which mixes a swap curve with
-   bond real yields. Would you rather compare like for like (Bund/OAT nominal vs OATei / DBRei), or compare linker
-   and swap breakevens on an asset-swap basis, and how do you treat the asset-swap spread?
-2. **How do you estimate seasonality?** I average 10 years of de-trended monthly log changes, 2021–2023 included.
-   Do desks exclude the energy-shock years, weight recent years more, or calibrate seasonality to traded fixings
-   (monthly HICPxT fixings swaps) rather than to history?
-3. **How much of a CPI surprise passes to the curve?** My scenario assumes a share of the surprise persists in every
-   future fixing (a level shift). In practice, does a surprise mostly move the front fixings and 1–2Y swaps, and how
-   do you think about it on a seasoned swap where the base index is fixed?
+
